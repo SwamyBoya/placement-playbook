@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Placement Playbook — TCS Interview Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0F1629;
+  --bg2: #141c35;
+  --bg3: #1a2540;
+  --card: #1E2A3B;
+  --card2: #243047;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --primary: #6366F1;
+  --primary2: #818CF8;
+  --accent: #10B981;
+  --accent2: #34D399;
+  --warn: #F59E0B;
+  --danger: #EF4444;
+  --text: #F0F4FF;
+  --text2: #A8B4CC;
+  --text3: #6B7A99;
+  --radius: 10px;
+  --radius2: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.light {
+  --bg: #F0F4FF;
+  --bg2: #E8EDF8;
+  --bg3: #DDE4F5;
+  --card: #FFFFFF;
+  --card2: #F5F8FF;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.15);
+  --text: #0F1629;
+  --text2: #4A5573;
+  --text3: #8892A4;
+  --shadow: 0 4px 24px rgba(0,0,0,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+code,pre{font-family:'JetBrains Mono',monospace}
+button{cursor:pointer;border:none;background:none;color:inherit;font-family:inherit}
+input,select{font-family:inherit}
+a{color:var(--primary2);text-decoration:none}
+
+/* Layout */
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;transition:transform .3s}
+.main{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px}
+.content{padding:24px;flex:1}
+
+/* Sidebar */
+.logo{padding:20px 16px 12px;display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:var(--primary);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.logo-text{font-size:15px;font-weight:700;color:var(--text);line-height:1.2}
+.logo-sub{font-size:11px;color:var(--text3);font-weight:400}
+.nav-section{padding:8px 0}
+.nav-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;padding:8px 16px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text2);font-size:13px;font-weight:500;border-radius:8px;margin:1px 8px;cursor:pointer;transition:all .15s;border:none;background:none;width:calc(100% - 16px);text-align:left}
+.nav-item:hover{background:var(--card);color:var(--text)}
+.nav-item.active{background:rgba(99,102,241,0.15);color:var(--primary2)}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--primary);color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:10px}
+
+/* Search */
+.search-wrap{flex:1;position:relative}
+.search-input{width:100%;padding:9px 14px 9px 38px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);font-size:14px;color:var(--text);outline:none;transition:border .15s}
+.search-input:focus{border-color:var(--primary)}
+.search-input::placeholder{color:var(--text3)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3)}
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--text3);cursor:pointer;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border-radius:4px}
+.search-clear:hover{color:var(--text);background:var(--card2)}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:20px}
+.card-sm{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px}
+.card:hover{border-color:var(--border2)}
+
+/* Stat cards */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:18px;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.stat-num{font-size:28px;font-weight:700;color:var(--text);line-height:1.2}
+.stat-label{font-size:12px;color:var(--text3);margin-top:4px}
+.stat-sub{font-size:11px;color:var(--accent);margin-top:2px;font-weight:500}
+
+/* Question cards */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);padding:16px 18px;transition:all .2s;position:relative}
+.q-card:hover{border-color:var(--primary);transform:translateY(-1px);box-shadow:var(--shadow)}
+.q-text{font-size:14px;line-height:1.6;color:var(--text)}
+.q-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.tag{font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.tag-topic{background:rgba(99,102,241,0.15);color:var(--primary2)}
+.tag-round{background:rgba(16,185,129,0.12);color:var(--accent2)}
+.tag-role{background:rgba(245,158,11,0.12);color:#FCD34D}
+.tag-role.digital{background:rgba(59,130,246,0.12);color:#93C5FD}
+.q-freq{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--warn)}
+.q-actions{position:absolute;top:12px;right:12px;display:flex;gap:6px;opacity:0;transition:opacity .15s}
+.q-card:hover .q-actions{opacity:1}
+.q-btn{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--card2);border:1px solid var(--border);color:var(--text2);transition:all .15s}
+.q-btn:hover{color:var(--text);border-color:var(--border2)}
+.q-btn.active{background:rgba(245,158,11,0.15);color:var(--warn);border-color:rgba(245,158,11,0.3)}
+.q-btn.revised{background:rgba(16,185,129,0.15);color:var(--accent);border-color:rgba(16,185,129,0.3)}
+
+/* Grid */
+.grid{display:grid;gap:14px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* Category header */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-title{font-size:18px;font-weight:700;color:var(--text)}
+.section-sub{font-size:13px;color:var(--text3);margin-top:2px}
+.count-badge{background:var(--card);border:1px solid var(--border);font-size:12px;color:var(--text2);padding:4px 10px;border-radius:20px}
+
+/* Category pills */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.cat-pill{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:6px}
+.cat-pill:hover{border-color:var(--border2);color:var(--text)}
+.cat-pill.active{background:rgba(99,102,241,0.15);border-color:var(--primary);color:var(--primary2)}
+.cat-count{font-size:11px;background:var(--card2);padding:1px 6px;border-radius:8px}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;align-items:center}
+.filter-select{padding:7px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);font-size:13px;color:var(--text);outline:none;cursor:pointer}
+.filter-select:focus{border-color:var(--primary)}
+.filter-btn{padding:7px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--card);color:var(--text2);transition:all .15s}
+.filter-btn:hover{border-color:var(--border2);color:var(--text)}
+.filter-btn.active{background:rgba(99,102,241,0.15);border-color:var(--primary);color:var(--primary2)}
+
+/* Top bar icons */
+.icon-btn{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--border);color:var(--text2);transition:all .15s;cursor:pointer;flex-shrink:0}
+.icon-btn:hover{color:var(--text);border-color:var(--border2)}
+
+/* Dashboard chart */
+.heatmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.heat-cell{border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:transform .15s;border:1px solid transparent}
+.heat-cell:hover{transform:scale(1.04)}
+.heat-cell .h-topic{font-size:11px;font-weight:600;margin-bottom:4px}
+.heat-cell .h-count{font-size:20px;font-weight:700}
+
+/* Progress */
+.prog-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog-fill{height:100%;border-radius:3px;transition:width .5s ease}
+
+/* List */
+.q-list{display:flex;flex-direction:column;gap:10px}
+
+/* Experience card */
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius2);overflow:hidden}
+.exp-header{padding:16px 20px;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.exp-header:hover{background:var(--card2)}
+.exp-name{font-size:15px;font-weight:600}
+.exp-meta{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.exp-body{padding:0 20px 16px;display:none}
+.exp-body.open{display:block}
+.exp-round{margin-top:14px}
+.exp-round-title{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.exp-q-item{font-size:13px;color:var(--text2);padding:5px 0;border-bottom:1px solid var(--border);line-height:1.5}
+.exp-q-item:last-child{border-bottom:none}
+
+/* Study mode */
+.study-topic{border-radius:var(--radius2);overflow:hidden;margin-bottom:12px}
+.study-topic-header{padding:14px 18px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;background:var(--card)}
+.study-topic-header:hover{background:var(--card2)}
+.study-body{background:var(--card);border-top:1px solid var(--border);padding:16px 18px;display:none}
+.study-body.open{display:block}
+
+/* Mobile bottom nav */
+.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);padding:8px;z-index:100;grid-template-columns:repeat(5,1fr)}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:8px;color:var(--text3);font-size:10px;cursor:pointer;transition:all .15s;border:none;background:none;width:100%}
+.bnav-item.active{color:var(--primary2)}
+.bnav-item svg{width:20px;height:20px}
+
+/* Hamburger */
+.hamburger{display:none;width:36px;height:36px;align-items:center;justify-content:center;cursor:pointer;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text2)}
+
+/* Sidebar overlay */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99}
+
+/* Empty state */
+.empty{text-align:center;padding:60px 20px;color:var(--text3)}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty-title{font-size:16px;font-weight:600;color:var(--text2);margin-bottom:6px}
+
+/* Chips for study mode */
+.concept-chip{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;background:rgba(99,102,241,0.12);color:var(--primary2);margin:3px;border:1px solid rgba(99,102,241,0.2)}
+
+/* Top repeated */
+.top-q-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.top-q-item:last-child{border-bottom:none}
+.top-q-rank{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:rgba(99,102,241,0.15);color:var(--primary2)}
+.top-q-rank.gold{background:rgba(245,158,11,0.15);color:#FCD34D}
+.top-q-rank.silver{background:rgba(156,163,175,0.2);color:#D1D5DB}
+.top-q-rank.bronze{background:rgba(180,83,9,0.15);color:#FCA572}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;background:var(--card);border-radius:var(--radius);padding:4px;margin-bottom:20px;border:1px solid var(--border)}
+.tab{flex:1;padding:8px;text-align:center;font-size:13px;font-weight:500;border-radius:6px;color:var(--text2);cursor:pointer;transition:all .15s;border:none;background:none}
+.tab.active{background:var(--primary);color:#fff}
+
+/* Bookmark / revised indicators */
+.dot-bookmark{width:6px;height:6px;border-radius:50%;background:var(--warn);flex-shrink:0}
+.dot-revised{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* Page title */
+.page-title{font-size:22px;font-weight:700;margin-bottom:4px}
+.page-sub{font-size:14px;color:var(--text3);margin-bottom:24px}
+
+/* Comparison section */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.compare-grid{grid-template-columns:1fr}}
+
+/* Animations */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .25s ease}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .bottom-nav{display:grid}
+  .content{padding:16px;padding-bottom:80px}
+  .hamburger{display:flex}
+  .sidebar-overlay.open{display:block}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar{padding:10px 16px}
+  .cats{gap:6px}
+  .cat-pill{font-size:12px;padding:6px 11px}
+  .heatmap-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:480px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .page-title{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div>
+        <div class="logo-text">Placement Playbook</div>
+        <div class="logo-sub">TCS Interview Prep</div>
+      </div>
+    </div>
+    <div style="overflow-y:auto;flex:1">
+      <div class="nav-section">
+        <div class="nav-label">Overview</div>
+        <button class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" onclick="navigate('questions')" id="nav-questions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          All Questions
+          <span class="nav-badge" id="total-badge">0</span>
+        </button>
+        <button class="nav-item" onclick="navigate('experiences')" id="nav-experiences">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Experiences
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Study Mode</div>
+        <button class="nav-item" onclick="navigate('study-java')" id="nav-study-java">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Programming
+        </button>
+        <button class="nav-item" onclick="navigate('study-dsa')" id="nav-study-dsa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          DSA
+        </button>
+        <button class="nav-item" onclick="navigate('study-dbms')" id="nav-study-dbms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          DBMS & SQL
+        </button>
+        <button class="nav-item" onclick="navigate('study-oop')" id="nav-study-oop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          OOP Concepts
+        </button>
+        <button class="nav-item" onclick="navigate('study-hr')" id="nav-study-hr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          HR Prep
+        </button>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">My Progress</div>
+        <button class="nav-item" onclick="navigate('bookmarks')" id="nav-bookmarks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Bookmarks
+          <span class="nav-badge" id="bookmark-badge" style="background:var(--warn);display:none">0</span>
+        </button>
+        <button class="nav-item" onclick="navigate('revised')" id="nav-revised">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Revised
+          <span class="nav-badge" id="revised-badge" style="background:var(--accent);display:none">0</span>
+        </button>
+      </div>
+    </div>
+    <div style="padding:12px;border-top:1px solid var(--border)">
+      <button onclick="toggleTheme()" style="width:100%;padding:9px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span id="theme-label">Light Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <button class="hamburger" onclick="toggleSidebar()" id="hamburger">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="globalSearch" placeholder="Search questions, topics, keywords..." oninput="handleSearch(this.value)"/>
+        <div class="search-clear" id="searchClear" onclick="clearSearch()" style="display:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </div>
+      </div>
+      <div class="icon-btn" onclick="navigate('bookmarks')" title="Bookmarks">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </div>
+    </div>
+
+    <div class="content" id="mainContent">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Bottom nav (mobile) -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bnav-item active" onclick="navigate('dashboard')" id="bnav-dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Home
+    </button>
+    <button class="bnav-item" onclick="navigate('questions')" id="bnav-questions">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Questions
+    </button>
+    <button class="bnav-item" onclick="navigate('study-dsa')" id="bnav-study">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      Study
+    </button>
+    <button class="bnav-item" onclick="navigate('experiences')" id="bnav-experiences">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      Stories
+    </button>
+    <button class="bnav-item" onclick="navigate('bookmarks')" id="bnav-bookmarks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      Saved
+    </button>
+  </nav>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const RAW_EXPERIENCES = [
+  {
+    name:"R Pavani", branch:"IT", role:"Digital", date:"18 Nov 2024",
+    tr:["Write a program to check if a number is prime","Print numbers 1 to 100 without using loops","Retrieve current date from a database using SQL","Write SQL queries to create a table and insert values","Explain lambda functions in Python","What are static variables? Explain their behavior with examples","What is method overloading? Provide examples"],
+    mr:["Explain OOP concepts with examples"],
+    hr:["Self introduction","What do you know about TCS?","Why do you want to join TCS?","Where do you see yourself in 5 years?","Are you comfortable relocating?"]
+  },
+  {
+    name:"P Kavyasree", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["Explain OOP concepts with examples","Write a program for the Fibonacci sequence","Implement Binary Search and explain its time complexity"],
+    mr:["Tell me about your projects and challenges faced","What are your strengths and weaknesses?"],
+    hr:["Self introduction","Terms and conditions of the job role"]
+  },
+  {
+    name:"D Mahesh Chandra", branch:"IoT", role:"Digital", date:"18 Nov 2024",
+    tr:["Write a program to check if a number is prime","Explain the differences between tuples and lists in Python","Compare mutable and immutable data types with examples","Convert a string from lowercase to uppercase without using loops","Write an SQL query to retrieve the top 5 students based on scores","Explain OOP concepts","Provide real-time examples of encapsulation"],
+    mr:["What unique skills or qualities do you bring to the team?"],
+    hr:["Self introduction","About sports you played","Discuss how lessons learned in sports apply to professional growth"]
+  },
+  {
+    name:"Vishwanth Sai", branch:"AIML", role:"Prime", date:"18 Nov 2024",
+    tr:["Have you published any research papers?","Do you think companies should transition from SQL to MongoDB?","What is your preferred programming language and why?","Write a program to remove vowels from a given string"],
+    mr:["What role do you prefer while volunteering at a hackathon?","Explain the different types of Generative AI models and their applications","Which professional role do you aspire to take on?"],
+    hr:["Choose a topic and speak about it for 30 seconds","Document verification"]
+  },
+  {
+    name:"Rahul M", branch:"CSE-CYS", role:"Digital", date:"18 Nov 2024",
+    tr:["What is the awk command to replace a character in a file?","Compare Windows and Linux in terms of performance, security, and architecture","Write a Python program that searches for a file in a directory and replaces a character within it","Write a Django solution for linking frontend and backend using APIs"],
+    mr:[],
+    hr:[]
+  },
+  {
+    name:"A Datta Pavan", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["How would you rate your proficiency in Java?","Explain inheritance and polymorphism with code examples","What is exception handling in Java? Explain keywords: try, catch, throw, throws, finally","Differentiate between stack and heap memory","Explain data structures and their types with examples","Implement a linked list in Java and explain its operations","Compare linked lists vs arrays with time complexity","How would you sort a given array? Write a sorting algorithm with time complexity","List different sorting algorithms and their time complexities","Explain garbage collection in Java","Explain constructors and their types in Java","How can you create objects in Java without using the new keyword?","Explain exception hierarchy in Java"],
+    mr:["What are some current technologies that interest you?","Tell me about your hobbies"],
+    hr:["Explain terms and conditions in the application form","Why did you choose a diploma instead of another academic path?","Discuss your project and challenges","Compare team leader vs team member roles","Where do you see yourself in 5 years?","Can you explain the decrease in your marks?"]
+  },
+  {
+    name:"A Pranathi", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["Tell me about your project","Given a string: reverse it, swap case, keep special characters as is","Some digital electronics questions","Trigonometry questions"],
+    mr:["Explain OOP concepts with real-world examples","Do you know data management and analysis?"],
+    hr:["Tell me about yourself","What are your achievements?","What does your father do?","What do you know about TCS?","Are you planning to pursue higher education?","Do you have any questions for us?","What extracurricular activities are you involved in?"]
+  },
+  {
+    name:"Y Ashritha Goud", branch:"CSDS", role:"Prime", date:"18 Nov 2024",
+    tr:["Write a Python program for file handling","Write HTML code for a complex table structure","Implement lambda functions in Python","Write a program to sort an unsorted matrix","Split a sentence using || as delimiter","Print current date and time in 24-hour format using Python","Write HTML and JavaScript for a submit button","Explain Tableau dashboard concepts","What is a stacking classifier in machine learning?","What is Machine Learning and what are its types?","Why do we need to train data in ML?","Explain membership operators in Python","What is the keyword in Python to continue execution when a condition fails?","What is the difference between arrays and lists in Python?"],
+    mr:[],
+    hr:["What is your long-term career goal?","Where do you see yourself in 5 years?","How would you be an asset to this company?","Are you comfortable with relocation?"]
+  },
+  {
+    name:"Ippa Abhijith", branch:"AIML", role:"Prime", date:"18 Nov 2024",
+    tr:["Write code for word count in a given sentence","Write a star pattern program"],
+    mr:["Tell me about your projects","Why TCS? Will you go for Ninja if not Prime?"],
+    hr:["What do you know about TCS?","Why TCS?","Where do you see yourself in 5 years?"]
+  },
+  {
+    name:"Laxman Budidha", branch:"AIML", role:"Prime", date:"18 Nov 2024",
+    tr:["Explain exception handling methods in Java","Write a program to count unique numbers in a given array","Write a program to find all odd numbers in an array"],
+    mr:["Explain about your recent internship","Explain one project end to end - objective, implementation, your role","Why TCS?","What are recent projects done by TCS?"],
+    hr:["Introduce yourself","What do you know about TCS?","Why should we hire you?","What areas do you need to improve and how?","Do you have any questions?"]
+  },
+  {
+    name:"Shreya Konduru", branch:"CSBS", role:"Prime", date:"18 Nov 2024",
+    tr:["What is the difference between Union and Structure in C?","Can a function be stored in a structure?","Write two simple 2D array traversal codes","What is a Stored Procedure in SQL?","Explain the concept of View in SQL","What is Indexing in SQL and how does it improve performance?","Which data structure is used in Blockchain for storage?"],
+    mr:["What are your career aspirations?","How do you define leadership and what qualities make you fit?","Do you have any questions?"],
+    hr:["Introduce yourself","Describe a situation where you handled stress in a critical scenario","Share an example proving your ability to adapt to new technology","Provide your family background","Are you comfortable with relocation?"]
+  },
+  {
+    name:"G Akshaya", branch:"CSDS", role:"Digital", date:"18 Nov 2024",
+    tr:["What are the key differences between C and C++?","Rate your proficiency in programming languages","Explain OOP concepts with examples","Write a Java/Python/C++ program demonstrating inheritance","Write an SQL query to retrieve the top 10 highest salaries","Explain Joins in SQL with examples","Differentiate between DML and DDL commands in SQL"],
+    mr:["Discuss your projects","Describe your family background","Which role do you think best suits you?","What do you know about TCS?","Have you attended other interviews?","If not selected, what might be the reason?"],
+    hr:["Introduce yourself","Are you comfortable with relocation?","Answer scenario-based questions","What are your hobbies?","Why should we hire you?","Do you have any other job offers?","If you receive another offer, would you still choose TCS?"]
+  },
+  {
+    name:"Sai Sathvik", branch:"AIML", role:"Prime", date:"18 Nov 2024",
+    tr:["Write a palindrome program","Define Artificial Intelligence and its key applications","Explain different Machine Learning algorithms and their use cases","Compare CPU vs GPU roles in computing and AI processing"],
+    mr:["What type of work environment do you prefer?","How do you improve your coding skills?","How do you clarify technical doubts?"],
+    hr:["What do you expect from your first job?","Discuss your opinion on influencers earning high salaries","Does society benefit from influencers?"]
+  },
+  {
+    name:"M Sairam", branch:"IT", role:"Digital", date:"18 Nov 2024",
+    tr:["Why is React.js widely used in web development?","What is the role of CSS in web design?","How can you apply styles to all div elements using CSS?","What are the key differences between C and C++?","Explain runtime polymorphism with a practical example","What are classes and objects in OOP?","How does exception handling work? Explain try, catch, throw, finally","Write an SQL query to retrieve the top 3 highest values from a table","Implement Bubble Sort and perform a dry run","What is a deadlock situation in OS? How can it be prevented?"],
+    mr:["Describe your family background"],
+    hr:["Introduce yourself","Explain your project","What is your biggest weakness?","What are your hobbies?","Are you willing to relocate and work in any shifts?"]
+  },
+  {
+    name:"T Varshitha", branch:"CSE", role:"Prime", date:"18 Nov 2024",
+    tr:["Why choose C++ over Java and Python?","Find a pair of elements that sum to K using two different approaches with TC and SC","Find the second-largest and third-largest elements in an array without sorting","What sorting algorithm does C++ built-in sort() use internally?","Explain the Quick Sort algorithm","Perform all types of tree traversals","Given a weighted graph, find the shortest path","Explain job scheduling algorithms in Operating Systems","Implement Priority Scheduling Algorithm","List protocols in Computer Networks along with their port numbers"],
+    mr:["Introduce yourself","Solve three logical puzzles","Answer two scenario-based questions","What do you know about TCS and why do you want to join?","Explain your involvement in cultural clubs"],
+    hr:["Tell me about yourself","What are your strengths and weaknesses?","Describe your family background","Are you comfortable with relocation and night shifts?","What is your perspective on higher education after engineering?","How do you handle stress and deadlines?"]
+  },
+  {
+    name:"Shivani Tumu", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["What is Machine Learning?","Which AI tools did you use in your internship?","Write a palindrome program","Implement Binary Search","Write a sorting algorithm","Generate the Fibonacci series","Explain inheritance in Python with a code example"],
+    mr:[],
+    hr:["Tell me about yourself","Describe your family background","What are your hobbies?","What do you know about TCS?","What time did you arrive at campus today?","Explain terms and conditions in the declaration form","Are you comfortable with relocation and bond?","Explain document and certificate verification process"]
+  },
+  {
+    name:"Rithvik Manda", branch:"IoT", role:"Prime", date:"18 Nov 2024",
+    tr:["Explain your project and write a code snippet from it","Write a Python script for web scraping that stores data in a file","Write optimized code to find repeating and non-repeating characters in a string","What is DevOps? How does Ansible fit into DevOps?","Does the boiling point of water in a pressure cooker exceed 100°C?","What is torque and how does it apply in engineering?"],
+    mr:["Analyze a new problem statement and explain your approach","Describe your role in your hackathon team","Why TCS?","What if selected for Ninja or Digital role?","Why did you get a lower rank in EAMCET?","What was your role in your internship?"],
+    hr:["Introduce yourself","Describe your family background","Discuss the bond agreement","Are you comfortable with relocation?","Do you have any questions?"]
+  },
+  {
+    name:"P Guru Mahesh", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["Explain your projects","Compare C and Python syntax, write code in both languages","Write an SQL query using joins","Differentiate between AI, ML, and Deep Learning","Explain Generative AI vs Predictive AI","Draw and explain a step-down transformer"],
+    mr:["Why did you choose IT when you're from ECE?","Describe a difficulty faced with team members and how you handled it","Do you have plans for MS, GATE, MTech?","In what aspects do you stand out in your class?","Discuss your strengths and weaknesses compared to a close friend","Have you published whitepapers, research papers, or conference papers?"],
+    hr:["Provide family background","Are you comfortable with relocation?"]
+  },
+  {
+    name:"M Rashmitha", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["What questions did you solve in NQT?","Explain your role in your project","What subjects did you study in 2-1?","Write important SQL queries","What are the different types of joins in SQL?","Explain ML algorithms and their applications","Explain the K-Nearest Neighbors algorithm","How do you calculate variance in ML?","What is VLSI?","What technical tools do you have experience with?","In which domain would you prefer to work?"],
+    mr:["Describe your family background","If assigned to a different domain, how would you adapt?","Do you have any questions?"],
+    hr:["Introduce yourself","Are you comfortable with relocation and night shifts?","What are your strengths and weaknesses?","Do you have any other job offers?","Why TCS?","What do you know about TCS?","Would you accept the Ninja role if assigned?"]
+  },
+  {
+    name:"Anumula Yenwanth Reddy", branch:"CSE", role:"Digital", date:"18 Nov 2024",
+    tr:["What is SDLC? Explain its phases","What happens during the analysis phase of SDLC?","Compare manual testing vs automated testing","Differentiate between alpha testing and beta testing","Who performs alpha testing and at what stage?","Explain unit testing and who conducts it","What is acceptance testing and who performs it?","List and explain different operators in Java","What are locators in Selenium?","What is the difference between a bug and a defect?","What is Agile methodology?","Explain Scrum methodology and its key components"],
+    mr:["Describe your family background","Explain TCS internal training programs","Do you have any questions?"],
+    hr:["Document verification","Are you comfortable with night shifts and relocation?"]
+  },
+  {
+    name:"P Satwik", branch:"CSE", role:"Prime", date:"18 Nov 2024",
+    tr:["Write your project code and explain its functionality","Convert a binary number to decimal efficiently","What are alternatives to the inbuilt functions you used?","SQL-related questions similar to previous candidates"],
+    mr:[],
+    hr:["Introduce yourself","Explain your projects","If I ask your friend about you, what would they say?","How do you handle moments when you feel low?","As a team lead, how did you manage your project?","If team members don't do their work, how would you handle it?"]
+  },
+  {
+    name:"M Rahul", branch:"ECE", role:"Prime", date:"18 Nov 2024",
+    tr:["Explain your project","Write a program to find the inverse of a 2x2 matrix","Describe the architecture of Java (What is a byte, why 1GB = 1024MB?)","Explain JVM, JRE, and JDK differences","Explain exception handling in Java","What is a schema in databases?","Explain Sockets, TCP, Networking, Serialization, and Streams","Given coin denominations Rs 1, Rs 2, Rs 3, Rs 5, find all permutations where sum equals Rs 5","Implement Binary Search","Analyze a code snippet and determine its output"],
+    mr:["Explain your project and why you chose it"],
+    hr:["Introduce yourself","Describe your family background","Discuss your short-term and long-term career goals","Explain the service bond terms and conditions"]
+  },
+  {
+    name:"Adithya Phani Thota", branch:"ECE", role:"Digital", date:"18 Nov 2024",
+    tr:["Explain your projects","How many interviews have you attended before TCS?","Write a program to reverse a string without built-in functions","Implement Pascal's Triangle pattern","Write and explain the Bubble Sort algorithm","Write SQL using joins and discuss SQL constraints","Explain OOP concepts with real-world examples","What do you know about MATLAB?","Rate yourself in the programming languages you know","Why were you not selected in previous interviews?"],
+    mr:[],
+    hr:["Document verification","Are you comfortable with night shifts and relocation?","Introduce yourself","Why TCS?","Being from ECE, why work in a service-based company?","If you compare yourself to a vegetable, which one and why?"]
+  },
+  {
+    name:"Ch Tejaswi Reddy", branch:"AIML", role:"Prime", date:"18 Nov 2024",
+    tr:["Write code to find count of each element and return the least redundant element","Implement Selection Sort","What is an API? How does it facilitate communication between systems?","Compare SOAP and REST as API design approaches","Write a program to calculate the number of days between two dates","Explain Encapsulation in OOP with real-world examples","Define Polymorphism and demonstrate its use","What is the purpose of Pandas in Python?","What is Normalization in databases?"],
+    mr:["Discuss internship tasks and key learnings","Discuss your projects"],
+    hr:["Introduce yourself","What are your hobbies and sports interests?","Explain the terms and conditions in the declaration form","Would you accept the job despite shifts and relocation?"]
+  },
+  {
+    name:"Pranava Akshara Dachepally", branch:"AI&DS", role:"Digital", date:"18 Nov 2024",
+    tr:["Write a program to count occurrences of each character in a string","Write a program to add two numbers without using arithmetic operators","Print a specific pattern (1 / 0 1 / 1 1 1)","Implement method overriding in Java/Python","Swap two numbers without using a third variable","How can you identify duplicates in a database?"],
+    mr:["Why TCS?","If Microsoft offered 20 LPA, would you still continue with TCS?","Why should TCS hire you?","Discuss your strengths and weaknesses"],
+    hr:["Introduce yourself","Did you read the declaration page? Explain its contents","Do you have any backlogs or education gaps?","Explain your projects","What are your short-term and long-term career goals?","Are you comfortable with relocation?"]
+  },
+  {
+    name:"Hasini Billa", branch:"AI&DS", role:"Digital", date:"18 Nov 2024",
+    tr:["Explain basic OOP concepts, difference between private and public access, and static members","What is the difference between throw and throws in Java?","List and explain different SQL commands","Define SDLC and explain its types","What are the different types of software testing?","What coding questions did you get in NQT? Write the code","Compare INSERT, APPEND, INCLUDE, DELETE, CLEAR in SQL","Differentiate between error, failure, bug, and defect"],
+    mr:["What was your EAMCET rank?","Describe your family background","Are you interested in higher studies? If not, why?","Do you have other job offers?"],
+    hr:["Document verification","Explain bond details","What is your CGPA? Any backlogs?","Are you comfortable with relocation?","Are you okay with night shifts and extra working hours?"]
+  },
+  {
+    name:"Shraddha", branch:"CSBS", role:"Prime", date:"18 Nov 2024",
+    tr:["Have you published any research papers?","Do you have certifications from Microsoft or Google?","Explain multithreading and how a deadlock occurs and can be prevented","What is the difference between DBMS and RDBMS?","Write a binary search algorithm","Implement a given React.js example"],
+    mr:["What is a Business System?","What are the core subjects in CSBS?","Explain one business strategy and its impact on decision-making","If project deadline is tomorrow and teammate is unavailable, how do you handle it?"],
+    hr:["Document verification","Non-technical self-introduction covering personal interests and background"]
+  }
+];
+
+// ============================================================
+// QUESTION EXTRACTION & CATEGORIZATION
+// ============================================================
+const CATEGORIES = {
+  programming: {
+    label:"Programming",icon:"💻",
+    sub:{java:{label:"Java"},python:{label:"Python"},c:{label:"C/C++"},web:{label:"Web Dev"},general:{label:"General"}}
+  },
+  dsa: {
+    label:"DSA",icon:"🔢",
+    sub:{arrays:{label:"Arrays"},strings:{label:"Strings"},linkedlist:{label:"Linked List"},sorting:{label:"Sorting"},searching:{label:"Searching"},trees:{label:"Trees & Graphs"},recursion:{label:"Recursion"},complexity:{label:"Complexity"}}
+  },
+  oop: {
+    label:"OOP",icon:"🧩",
+    sub:{encapsulation:{label:"Encapsulation"},inheritance:{label:"Inheritance"},polymorphism:{label:"Polymorphism"},abstraction:{label:"Abstraction"},overloading:{label:"Method Overloading"},overriding:{label:"Method Overriding"}}
+  },
+  dbms: {
+    label:"DBMS & SQL",icon:"🗄️",
+    sub:{queries:{label:"SQL Queries"},joins:{label:"Joins"},normalization:{label:"Normalization"},keys:{label:"Keys & Indexes"},commands:{label:"DDL/DML"},concepts:{label:"DBMS Concepts"}}
+  },
+  os: {
+    label:"OS & CN",icon:"⚙️",
+    sub:{process:{label:"Process & Thread"},deadlock:{label:"Deadlock"},memory:{label:"Memory"},networking:{label:"Networking"},protocols:{label:"Protocols"}}
+  },
+  ml: {
+    label:"ML & AI",icon:"🤖",
+    sub:{basics:{label:"ML Basics"},algorithms:{label:"Algorithms"},genai:{label:"GenAI"},projects:{label:"Projects"}}
+  },
+  hr: {
+    label:"HR Questions",icon:"🤝",
+    sub:{intro:{label:"Self Introduction"},strengths:{label:"Strengths & Weakness"},whytcs:{label:"Why TCS"},goals:{label:"Goals & Future"},relocation:{label:"Relocation"},teamwork:{label:"Teamwork & Leadership"}}
+  },
+  project: {
+    label:"Project Questions",icon:"📦",
+    sub:{explain:{label:"Explain Project"},challenges:{label:"Challenges Faced"},tech:{label:"Technology Used"},role:{label:"Your Role"}}
+  }
+};
+
+const KEYWORDS = {
+  java:["java","jvm","jre","jdk","exception handling","garbage collection","constructor","inheritance","interface","linked list in java","sorting algorithm","binary search","collections","hashmap","arraylist","stack","heap memory","try catch","throw","throws","finally","byte","gigabyte","serialization","stream"],
+  python:["python","lambda","tuple","list","mutable","immutable","pandas","matplotlib","numpy","membership operator","file handling","split","delimiter","django","flask","vowels","lowercase","uppercase","palindrome in python"],
+  c:["in c","c and c++","structure","union","pointer","2d array","bubble sort in c","binary search in c","malloc","c language"],
+  cpp:["c++","quick sort","stl","built-in sort","template","vector"],
+  web:["react","css","html","javascript","div","frontend","backend","api","rest","soap","django","node","dom","submit button","table in html","colspan","rowspan","tailwind","bootstrap"],
+  arrays:["array","2d array","top 5","highest salary","3rd highest","second largest","third largest","unique numbers","odd numbers","count of each element","pair of elements","sum to k","sort an array","unsorted matrix","traverse"],
+  strings:["string","reverse a string","palindrome","remove vowels","character in string","word count","occurrences of each character","uppercase without loop","repeating and non-repeating","swap case","lowercase to uppercase"],
+  linkedlist:["linked list","node","insertion","deletion","traversal"],
+  sorting:["bubble sort","selection sort","quick sort","merge sort","insertion sort","sorting algorithm","time complexity","dry run","heap sort","sort()"],
+  searching:["binary search","linear search","searching algorithm"],
+  trees:["tree traversal","inorder","preorder","postorder","level order","graph","shortest path","weighted graph","bfs","dfs"],
+  recursion:["recursion","fibonacci","factorial","recursive","permutation"],
+  complexity:["time complexity","space complexity","big o","tc","sc","o(n)","o(log n)","o(1)"],
+  encapsulation:["encapsulation","private","public","access specifier","getter","setter"],
+  inheritance:["inheritance","extend","super","subclass","parent class","child class","polymorphism in python"],
+  polymorphism:["polymorphism","runtime polymorphism","compile time","overloading","overriding","method overriding","method overloading"],
+  abstraction:["abstraction","abstract class","interface"],
+  queries:["sql query","select","insert","delete","update","create table","top 3","top 5","top 10","salary query","current date","retrieve","database query"],
+  joins:["join","inner join","left join","right join","outer join","cross join","types of joins","joins query"],
+  normalization:["normalization","1nf","2nf","3nf","normal form","denormalization"],
+  keys:["indexing","index","primary key","foreign key","unique key","view in sql","stored procedure","hashing"],
+  commands:["ddl","dml","create","drop","alter","truncate","insert","append","clear","difference between insert"],
+  dbmsconcepts:["dbms","rdbms","difference between dbms","schema","database"],
+  process:["process","thread","multithreading","deadlock","mutex","semaphore","concurrency"],
+  deadlock:["deadlock","prevent deadlock","deadlock situation","mutex","resource"],
+  memory:["stack","heap","memory","virtual memory","paging","segmentation"],
+  networking:["networking","socket","tcp","udp","http","https","protocol","ip address","port","serialization"],
+  protocols:["port number","tcp","udp","ftp","http","ssh","dns","protocols in computer networks"],
+  mlbasics:["machine learning","what is ml","types of ml","supervised","unsupervised","train data","accuracy","variance","bias","feature","dataset","classification","regression","clustering"],
+  algorithms:["knn","k nearest","random forest","svm","neural network","decision tree","naive bayes","logistic regression","linear regression","ml algorithm","stacking classifier","ensemble"],
+  genai:["generative ai","genai","chatgpt","llm","transformer","gpt","diffusion","types of genai","ai vs ml","deep learning","difference between ai ml dl","predictive ai"],
+  intro:["self introduction","introduce yourself","tell me about yourself","non-technical","about yourself"],
+  strengths:["strengths","weakness","strength and weakness"],
+  whytcs:["why tcs","why should we hire you","why do you want to join tcs","what do you know about tcs"],
+  goals:["5 years","five years","short term","long term","future","higher studies","ms","gate","mtech","higher education"],
+  relocation:["relocation","relocate","night shift","bond","working hours","service bond"],
+  teamwork:["team leader","team member","leadership","manage your project","team members don't","handling stress","critical situation","deadline","teamwork","hackathon team","role in team"],
+  explain:["explain your project","about your project","about the project","describe the project","project end to end"],
+  challenges:["challenges faced","challenges in project","difficulty","problems faced"],
+  tech:["technology used","technologies used","objective","implementation","tools used","matlab","ai tools"],
+  role:["your role in","role in project","role in internship","what was your role"]
+};
+
+function categorizeQuestion(q) {
+  const ql = q.toLowerCase();
+  const cats = [];
+  // Programming
+  if(KEYWORDS.java.some(k=>ql.includes(k))) cats.push({cat:'programming',sub:'java'});
+  if(KEYWORDS.python.some(k=>ql.includes(k))) cats.push({cat:'programming',sub:'python'});
+  if(KEYWORDS.c.some(k=>ql.includes(k))) cats.push({cat:'programming',sub:'c'});
+  if(KEYWORDS.cpp.some(k=>ql.includes(k))) cats.push({cat:'programming',sub:'c'});
+  if(KEYWORDS.web.some(k=>ql.includes(k))) cats.push({cat:'programming',sub:'web'});
+  // DSA
+  if(KEYWORDS.arrays.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'arrays'});
+  if(KEYWORDS.strings.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'strings'});
+  if(KEYWORDS.linkedlist.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'linkedlist'});
+  if(KEYWORDS.sorting.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'sorting'});
+  if(KEYWORDS.searching.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'searching'});
+  if(KEYWORDS.trees.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'trees'});
+  if(KEYWORDS.recursion.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'recursion'});
+  if(KEYWORDS.complexity.some(k=>ql.includes(k))) cats.push({cat:'dsa',sub:'complexity'});
+  // OOP
+  if(KEYWORDS.encapsulation.some(k=>ql.includes(k))) cats.push({cat:'oop',sub:'encapsulation'});
+  if(KEYWORDS.inheritance.some(k=>ql.includes(k))) cats.push({cat:'oop',sub:'inheritance'});
+  if(KEYWORDS.polymorphism.some(k=>ql.includes(k))) cats.push({cat:'oop',sub:'polymorphism'});
+  if(KEYWORDS.abstraction.some(k=>ql.includes(k))) cats.push({cat:'oop',sub:'abstraction'});
+  if(ql.includes('method overloading')) cats.push({cat:'oop',sub:'overloading'});
+  if(ql.includes('method overriding')) cats.push({cat:'oop',sub:'overriding'});
+  // DBMS
+  if(KEYWORDS.queries.some(k=>ql.includes(k))) cats.push({cat:'dbms',sub:'queries'});
+  if(KEYWORDS.joins.some(k=>ql.includes(k))) cats.push({cat:'dbms',sub:'joins'});
+  if(KEYWORDS.normalization.some(k=>ql.includes(k))) cats.push({cat:'dbms',sub:'normalization'});
+  if(KEYWORDS.keys.some(k=>ql.includes(k))) cats.push({cat:'dbms',sub:'keys'});
+  if(KEYWORDS.commands.some(k=>ql.includes(k))) cats.push({cat:'dbms',sub:'commands'});
+  if(KEYWORDS.dbmsconcepts.some(k=>ql.includes(k))) cats.push({cat:'dbms',sub:'concepts'});
+  // OS
+  if(KEYWORDS.process.some(k=>ql.includes(k))) cats.push({cat:'os',sub:'process'});
+  if(KEYWORDS.deadlock.some(k=>ql.includes(k))) cats.push({cat:'os',sub:'deadlock'});
+  if(KEYWORDS.memory.some(k=>ql.includes(k))) cats.push({cat:'os',sub:'memory'});
+  if(KEYWORDS.networking.some(k=>ql.includes(k))) cats.push({cat:'os',sub:'networking'});
+  if(KEYWORDS.protocols.some(k=>ql.includes(k))) cats.push({cat:'os',sub:'protocols'});
+  // ML
+  if(KEYWORDS.mlbasics.some(k=>ql.includes(k))) cats.push({cat:'ml',sub:'basics'});
+  if(KEYWORDS.algorithms.some(k=>ql.includes(k))) cats.push({cat:'ml',sub:'algorithms'});
+  if(KEYWORDS.genai.some(k=>ql.includes(k))) cats.push({cat:'ml',sub:'genai'});
+  // HR
+  if(KEYWORDS.intro.some(k=>ql.includes(k))) cats.push({cat:'hr',sub:'intro'});
+  if(KEYWORDS.strengths.some(k=>ql.includes(k))) cats.push({cat:'hr',sub:'strengths'});
+  if(KEYWORDS.whytcs.some(k=>ql.includes(k))) cats.push({cat:'hr',sub:'whytcs'});
+  if(KEYWORDS.goals.some(k=>ql.includes(k))) cats.push({cat:'hr',sub:'goals'});
+  if(KEYWORDS.relocation.some(k=>ql.includes(k))) cats.push({cat:'hr',sub:'relocation'});
+  if(KEYWORDS.teamwork.some(k=>ql.includes(k))) cats.push({cat:'hr',sub:'teamwork'});
+  // Project
+  if(KEYWORDS.explain.some(k=>ql.includes(k))) cats.push({cat:'project',sub:'explain'});
+  if(KEYWORDS.challenges.some(k=>ql.includes(k))) cats.push({cat:'project',sub:'challenges'});
+  if(KEYWORDS.tech.some(k=>ql.includes(k))) cats.push({cat:'project',sub:'tech'});
+  if(KEYWORDS.role.some(k=>ql.includes(k))) cats.push({cat:'project',sub:'role'});
+
+  if(cats.length===0) {
+    if(ql.includes('oops') || ql.includes('oop') || ql.includes('object')) cats.push({cat:'oop',sub:'encapsulation'});
+    else cats.push({cat:'programming',sub:'general'});
+  }
+  return cats;
+}
+
+// Build master question list with dedup and frequency
+function buildQuestions() {
+  const map = new Map();
+  RAW_EXPERIENCES.forEach(exp => {
+    const allQ = [
+      ...exp.tr.map(q=>({q,round:'TR',role:exp.role,branch:exp.branch})),
+      ...exp.mr.map(q=>({q,round:'MR',role:exp.role,branch:exp.branch})),
+      ...exp.hr.map(q=>({q,round:'HR',role:exp.role,branch:exp.branch}))
+    ];
+    allQ.forEach(({q,round,role,branch}) => {
+      const norm = q.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
+      const key = norm.substring(0,60);
+      if(map.has(key)) {
+        const ex = map.get(key);
+        ex.freq++;
+        if(!ex.roles.includes(role)) ex.roles.push(role);
+        if(!ex.branches.includes(branch)) ex.branches.push(branch);
+        if(!ex.rounds.includes(round)) ex.rounds.push(round);
+      } else {
+        const cats = categorizeQuestion(q);
+        map.set(key, {
+          id: 'q_'+Math.random().toString(36).substr(2,9),
+          text: q,
+          freq: 1,
+          roles: [role],
+          branches: [branch],
+          rounds: [round],
+          cats,
+          mainCat: cats[0]?.cat || 'programming',
+          mainSub: cats[0]?.sub || 'general'
+        });
+      }
+    });
+  });
+  return Array.from(map.values()).sort((a,b)=>b.freq-a.freq);
+}
+
+const ALL_QUESTIONS = buildQuestions();
+const STUDY_CONTENT = {
+  "study-java": {
+    title:"Programming Revision",icon:"💻",
+    topics:[
+      {title:"Java Fundamentals",concepts:["JVM, JRE, JDK — JVM executes bytecode, JRE = JVM + libraries, JDK = JRE + compiler","Stack stores primitives & method calls; Heap stores objects","Garbage collection automatically frees unused heap objects","static variables shared across all instances of a class"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='programming'&&c.sub==='java')).slice(0,12)},
+      {title:"Python Essentials",concepts:["Lambda: anonymous function — lambda x: x*2","List is mutable; Tuple is immutable","Membership operators: in, not in","continue keyword lets execution skip to next iteration even if a condition fails"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='programming'&&c.sub==='python')).slice(0,12)},
+      {title:"C / C++",concepts:["C is procedural; C++ adds OOP on top","Structure groups variables of different types; Union shares memory","C++ sort() uses introsort (quicksort + heapsort + insertion sort hybrid)","Pointers store memory addresses"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='programming'&&(c.sub==='c'||c.sub==='general'))).slice(0,10)},
+      {title:"Web Development",concepts:["React uses virtual DOM for efficient UI updates","CSS selectors: div {} applies to all div elements","REST uses stateless HTTP; SOAP uses XML-based protocol","Django: urls.py → views.py → models.py → templates"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='programming'&&c.sub==='web')).slice(0,10)}
+    ]
+  },
+  "study-dsa": {
+    title:"Data Structures & Algorithms",icon:"🔢",
+    topics:[
+      {title:"Arrays & Strings",concepts:["Find kth largest: use min-heap of size k → O(n log k)","Pair sum = K: use hashmap → O(n)","Reverse string: two-pointer approach → O(n)","Remove vowels: iterate and skip a,e,i,o,u"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dsa'&&(c.sub==='arrays'||c.sub==='strings'))).slice(0,12)},
+      {title:"Sorting Algorithms",concepts:["Bubble Sort: O(n²) time, O(1) space — repeatedly swap adjacent elements","Selection Sort: O(n²) — find min, swap to front","Quick Sort: O(n log n) avg, O(n²) worst — partition around pivot","Merge Sort: O(n log n) always, O(n) space — divide and conquer"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dsa'&&c.sub==='sorting')).slice(0,10)},
+      {title:"Searching & Trees",concepts:["Binary Search: O(log n) — requires sorted array","Tree traversals: Inorder (L-Root-R), Preorder (Root-L-R), Postorder (L-R-Root)","Dijkstra's algorithm: shortest path in weighted graph → O((V+E) log V)","BFS uses queue; DFS uses stack/recursion"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dsa'&&(c.sub==='searching'||c.sub==='trees'))).slice(0,10)},
+      {title:"Linked List & Recursion",concepts:["Linked List node: data + next pointer","Insert at head: O(1), Insert at tail: O(n), Search: O(n)","Fibonacci: fib(n) = fib(n-1) + fib(n-2), base: fib(0)=0, fib(1)=1","Array: fixed size, O(1) access; Linked List: dynamic, O(n) access"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dsa'&&(c.sub==='linkedlist'||c.sub==='recursion'))).slice(0,10)}
+    ]
+  },
+  "study-dbms": {
+    title:"DBMS & SQL Revision",icon:"🗄️",
+    topics:[
+      {title:"SQL Queries",concepts:["SELECT TOP 3: SELECT * FROM emp ORDER BY salary DESC LIMIT 3","3rd highest salary: SELECT DISTINCT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 2","Current date: SELECT CURDATE() in MySQL, GETDATE() in SQL Server","Create table: CREATE TABLE t (id INT PRIMARY KEY, name VARCHAR(50))"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dbms'&&(c.sub==='queries'||c.sub==='commands'))).slice(0,12)},
+      {title:"Joins",concepts:["INNER JOIN: returns matching rows in both tables","LEFT JOIN: all rows from left + matching from right (NULL if no match)","RIGHT JOIN: all rows from right + matching from left","CROSS JOIN: cartesian product of both tables","Two tables with same data → CROSS JOIN gives same output as other joins on matching condition"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dbms'&&c.sub==='joins')).slice(0,8)},
+      {title:"Normalization & Keys",concepts:["1NF: no repeating groups, atomic values","2NF: 1NF + no partial dependency","3NF: 2NF + no transitive dependency","Primary Key: uniquely identifies row; Foreign Key: references another table's PK","Indexing: creates B-tree for faster lookup — trades write speed for read speed"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dbms'&&(c.sub==='normalization'||c.sub==='keys'))).slice(0,8)},
+      {title:"DBMS Concepts",concepts:["DBMS manages data storage; RDBMS enforces table relationships","Schema: logical structure defining tables, columns, data types","View: virtual table — doesn't store data, based on SELECT query","Stored Procedure: pre-compiled SQL block stored in DB for reuse","ACID: Atomicity, Consistency, Isolation, Durability"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='dbms'&&c.sub==='concepts')).slice(0,8)}
+    ]
+  },
+  "study-oop": {
+    title:"OOP Concepts Revision",icon:"🧩",
+    topics:[
+      {title:"Four Pillars of OOP",concepts:["Encapsulation: binding data and methods; use private fields with public getters/setters","Inheritance: child class gets parent's properties; 'extends' in Java","Polymorphism: same method, different behavior; compile-time (overloading) & runtime (overriding)","Abstraction: hide implementation details; use abstract class or interface"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='oop')).slice(0,15)},
+      {title:"Method Overloading vs Overriding",concepts:["Overloading: same method name, different parameters — same class","Overriding: same method signature, different implementation — parent-child classes","Overloading is compile-time polymorphism","Overriding is runtime polymorphism — @Override annotation in Java"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='oop'&&(c.sub==='overloading'||c.sub==='overriding'))).slice(0,8)},
+      {title:"Exception Handling",concepts:["try: code that might throw exception","catch: handles specific exception","finally: always runs, even if exception occurs","throw: manually throw an exception","throws: declares exception in method signature","Exception hierarchy: Throwable → Error/Exception → RuntimeException"],
+        questions:ALL_QUESTIONS.filter(q=>q.text.toLowerCase().includes('exception')).slice(0,10)}
+    ]
+  },
+  "study-hr": {
+    title:"HR Interview Prep",icon:"🤝",
+    topics:[
+      {title:"Self Introduction Template",concepts:["Open with name, branch, college","Mention 1-2 strong projects with tech stack","Highlight relevant skills (Java, Python, SQL)","End with why you're excited about TCS and this role","Keep it to 60-90 seconds"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='hr'&&c.sub==='intro')).slice(0,6)},
+      {title:"Why TCS?",concepts:["TCS LIREL Values: Leading Change, Integrity, Respect for the Individual, Excellence, Learning & Sharing","Mention TCS's scale — 600,000+ employees, 55+ countries","TCS invests in employee development through TCS iON, Fresco Play","Connect your skills to TCS's focus areas: AI, Cloud, Digital transformation","You can mention TCS Maitree (culture club), Toastmasters, fitness facilities"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='hr'&&c.sub==='whytcs')).slice(0,8)},
+      {title:"Goals & Higher Studies",concepts:["Be confident you're committed to working (don't seem uncertain)","5-year goal: Junior Dev → Senior Dev → Tech Lead trajectory","If asked about higher studies: 'I believe hands-on industry experience is irreplaceable at this stage'","Mention upskilling through certifications while working","TCS has a strong internal learning platform to grow technically"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='hr'&&(c.sub==='goals'||c.sub==='relocation'))).slice(0,8)},
+      {title:"Teamwork & Leadership",concepts:["STAR method: Situation, Task, Action, Result","For team conflicts: focus on communication and finding common ground","For missed deadlines: prioritize, break down tasks, inform early","Leadership is about enabling your team, not just directing","Mention specific examples from projects or college activities"],
+        questions:ALL_QUESTIONS.filter(q=>q.cats.some(c=>c.cat==='hr'&&(c.sub==='teamwork'||c.sub==='strengths'))).slice(0,10)}
+    ]
+  }
+};
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  page: 'dashboard',
+  search: '',
+  filterRole: '',
+  filterBranch: '',
+  filterRound: '',
+  filterCat: '',
+  filterSub: '',
+  filterDiff: '',
+  bookmarks: new Set(JSON.parse(localStorage.getItem('pp_bookmarks')||'[]')),
+  revised: new Set(JSON.parse(localStorage.getItem('pp_revised')||'[]')),
+  expandedExp: new Set(),
+  expandedStudy: new Set(),
+  activeTab: 'all',
+  sidebarOpen: false
+};
+
+function saveState() {
+  localStorage.setItem('pp_bookmarks', JSON.stringify([...state.bookmarks]));
+  localStorage.setItem('pp_revised', JSON.stringify([...state.revised]));
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigateWithFilter(page, cat) {
+  state.filterCat = cat;
+  state.filterSub = '';
+  state.page = page;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(el=>el.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+page);
+  const bnavEl = document.getElementById('bnav-'+page);
+  if(navEl) navEl.classList.add('active');
+  if(bnavEl) bnavEl.classList.add('active');
+  updateBadges();
+  render();
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+
+function navigate(page) {
+  state.page = page;
+  state.filterCat = '';
+  state.filterSub = '';
+  // Update nav active states
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(el=>el.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+page);
+  const bnavEl = document.getElementById('bnav-'+page);
+  if(navEl) navEl.classList.add('active');
+  if(bnavEl) bnavEl.classList.add('active');
+  // Handle study modes
+  if(page.startsWith('study')) {
+    const navStudy = document.getElementById('nav-'+page);
+    const bnavStudy = document.getElementById('bnav-study');
+    if(navStudy) navStudy.classList.add('active');
+    if(bnavStudy) bnavStudy.classList.add('active');
+  }
+  updateBadges();
+  render();
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+
+function toggleSidebar() {
+  state.sidebarOpen = !state.sidebarOpen;
+  document.getElementById('sidebar').classList.toggle('open',state.sidebarOpen);
+  document.getElementById('sidebarOverlay').classList.toggle('open',state.sidebarOpen);
+}
+function closeSidebar() {
+  state.sidebarOpen = false;
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function handleSearch(val) {
+  state.search = val;
+  document.getElementById('searchClear').style.display = val ? 'flex' : 'none';
+  if(val && state.page !== 'questions') {
+    navigate('questions');
+  } else {
+    render();
+  }
+}
+function clearSearch() {
+  state.search = '';
+  document.getElementById('globalSearch').value = '';
+  document.getElementById('searchClear').style.display = 'none';
+  render();
+}
+
+// ============================================================
+// BOOKMARKS / REVISED
+// ============================================================
+function toggleBookmark(id) {
+  if(state.bookmarks.has(id)) state.bookmarks.delete(id);
+  else state.bookmarks.add(id);
+  saveState();
+  updateBadges();
+  render();
+}
+function toggleRevised(id) {
+  if(state.revised.has(id)) state.revised.delete(id);
+  else state.revised.add(id);
+  saveState();
+  updateBadges();
+  render();
+}
+function updateBadges() {
+  const bb = document.getElementById('bookmark-badge');
+  const rb = document.getElementById('revised-badge');
+  const tb = document.getElementById('total-badge');
+  if(bb) {
+    bb.textContent = state.bookmarks.size;
+    bb.style.display = state.bookmarks.size > 0 ? 'inline-flex' : 'none';
+  }
+  if(rb) {
+    rb.textContent = state.revised.size;
+    rb.style.display = state.revised.size > 0 ? 'inline-flex' : 'none';
+  }
+  if(tb) tb.textContent = ALL_QUESTIONS.length;
+}
+
+// ============================================================
+// FILTERING
+// ============================================================
+function getFilteredQuestions() {
+  let qs = [...ALL_QUESTIONS];
+  if(state.search) {
+    const s = state.search.toLowerCase();
+    qs = qs.filter(q=>q.text.toLowerCase().includes(s));
+  }
+  if(state.filterRole) qs = qs.filter(q=>q.roles.includes(state.filterRole));
+  if(state.filterBranch) qs = qs.filter(q=>q.branches.includes(state.filterBranch));
+  if(state.filterRound) qs = qs.filter(q=>q.rounds.includes(state.filterRound));
+  if(state.filterCat) qs = qs.filter(q=>q.cats.some(c=>c.cat===state.filterCat));
+  if(state.filterSub) qs = qs.filter(q=>q.cats.some(c=>c.sub===state.filterSub));
+  return qs;
+}
+
+// ============================================================
+// COMPONENTS
+// ============================================================
+function renderQuestionCard(q, idx) {
+  const isBookmarked = state.bookmarks.has(q.id);
+  const isRevised = state.revised.has(q.id);
+  const cat = CATEGORIES[q.mainCat];
+  const freqColor = q.freq >= 5 ? 'var(--danger)' : q.freq >= 3 ? 'var(--warn)' : q.freq >= 2 ? 'var(--accent)' : 'var(--text3)';
+  
+  return `<div class="q-card" style="animation-delay:${Math.min(idx*0.03,0.3)}s">
+    <div class="q-actions">
+      <button class="q-btn${isBookmarked?' active':''}" onclick="toggleBookmark('${q.id}')" title="${isBookmarked?'Remove bookmark':'Bookmark'}">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="${isBookmarked?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="q-btn${isRevised?' revised':''}" onclick="toggleRevised('${q.id}')" title="${isRevised?'Mark as not revised':'Mark as revised'}">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+    </div>
+    <div class="q-text">${escapeHtml(q.text)}</div>
+    <div class="q-meta">
+      <span class="tag tag-topic">${cat?cat.icon+' ':''} ${cat?cat.label:'Other'}</span>
+      ${q.rounds.map(r=>`<span class="tag tag-round">${r}</span>`).join('')}
+      ${q.roles.map(r=>`<span class="tag tag-role${r==='Digital'?' digital':''}">${r}</span>`).join('')}
+      ${q.freq>1?`<span class="q-freq" style="color:${freqColor}">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        ${q.freq}x
+      </span>`:''}
+      ${isBookmarked?'<span class="dot-bookmark" title="Bookmarked"></span>':''}
+      ${isRevised?'<span class="dot-revised" title="Revised"></span>':''}
+    </div>
+  </div>`;
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================================================
+// PAGES
+// ============================================================
+function renderDashboard() {
+  const topQ = ALL_QUESTIONS.slice(0,20);
+  
+  const catCounts = {};
+  Object.keys(CATEGORIES).forEach(k=>catCounts[k]=0);
+  ALL_QUESTIONS.forEach(q=>{catCounts[q.mainCat]=(catCounts[q.mainCat]||0)+1;});
+  
+  const heatColors = {
+    programming:'rgba(99,102,241,',dsa:'rgba(16,185,129,',oop:'rgba(245,158,11,',
+    dbms:'rgba(239,68,68,',os:'rgba(168,85,247,',ml:'rgba(59,130,246,',
+    hr:'rgba(236,72,153,',project:'rgba(20,184,166,'
+  };
+
+  return `<div class="fade-in">
+    <div class="page-title">📊 Dashboard</div>
+    <div class="page-sub">Your TCS interview prep overview — ${RAW_EXPERIENCES.length} real experiences from seniors</div>
+    
+    <div class="stats-grid">
+      <div class="stat-card" style="--grad:linear-gradient(90deg,var(--primary),var(--primary2))">
+        <div class="stat-num">${RAW_EXPERIENCES.length}</div>
+        <div class="stat-label">Interview Experiences</div>
+        <div class="stat-sub">↑ All from Nov 2024</div>
+      </div>
+      <div class="stat-card" style="--grad:linear-gradient(90deg,var(--accent),var(--accent2))">
+        <div class="stat-num">${ALL_QUESTIONS.length}</div>
+        <div class="stat-label">Unique Questions</div>
+        <div class="stat-sub">After deduplication</div>
+      </div>
+      <div class="stat-card" style="--grad:linear-gradient(90deg,var(--warn),#F97316)">
+        <div class="stat-num">${ALL_QUESTIONS.filter(q=>q.freq>1).length}</div>
+        <div class="stat-label">Repeated Questions</div>
+        <div class="stat-sub">Asked 2+ times</div>
+      </div>
+      <div class="stat-card" style="--grad:linear-gradient(90deg,var(--danger),#F97316)">
+        <div class="stat-num">${ALL_QUESTIONS[0]?.freq||0}</div>
+        <div class="stat-label">Most Asked Frequency</div>
+        <div class="stat-sub">"${ALL_QUESTIONS[0]?.text.substring(0,25)||''}..."</div>
+      </div>
+    </div>
+
+    <!-- Question Frequency Heatmap -->
+    <div class="card" style="margin-bottom:20px">
+      <div class="section-header" style="margin-bottom:16px">
+        <div>
+          <div class="section-title">🔥 Topic Frequency Heatmap</div>
+          <div class="section-sub">Click any topic to explore its questions</div>
+        </div>
+      </div>
+      <div class="heatmap-grid">
+        ${Object.entries(CATEGORIES).map(([k,v])=>{
+          const cnt = catCounts[k]||0;
+          const maxCnt = Math.max(...Object.values(catCounts));
+          const intensity = 0.15 + (cnt/maxCnt)*0.7;
+          const col = heatColors[k]||'rgba(99,102,241,';
+          return `<div class="heat-cell" style="background:${col}${intensity});border-color:${col}${intensity+0.2})" 
+            onclick="navigateWithFilter('questions','${k}')">
+            <div class="h-topic" style="color:var(--text2)">${v.icon} ${v.label}</div>
+            <div class="h-count" style="color:var(--text)">${cnt}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <!-- Top 20 Repeated -->
+    <div class="card">
+      <div class="section-header" style="margin-bottom:4px">
+        <div>
+          <div class="section-title">🔁 Top 20 Most Repeated Questions</div>
+          <div class="section-sub">These are your highest priority — asked by multiple interviewers</div>
+        </div>
+        <button onclick="navigate('questions')" style="font-size:12px;color:var(--primary2);background:none;border:none;cursor:pointer;white-space:nowrap">View all →</button>
+      </div>
+      <div>
+        ${topQ.map((q,i)=>{
+          const rankClass = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+          return `<div class="top-q-item">
+            <div class="top-q-rank ${rankClass}">${i+1}</div>
+            <div style="flex:1">
+              <div style="font-size:13px;color:var(--text);line-height:1.5">${escapeHtml(q.text)}</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:3px">
+                Asked <strong style="color:var(--warn)">${q.freq}x</strong> · 
+                ${CATEGORIES[q.mainCat]?.icon} ${CATEGORIES[q.mainCat]?.label} · 
+                ${q.rounds.join(', ')}
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderQuestions() {
+  const qs = getFilteredQuestions();
+  const branches = [...new Set(RAW_EXPERIENCES.map(e=>e.branch))].sort();
+  
+  return `<div class="fade-in">
+    <div class="page-title">❓ All Questions</div>
+    <div class="page-sub">${qs.length} questions${state.search?' matching "'+state.search+'"':''} — click ★ to bookmark, ✓ to mark revised</div>
+
+    <div class="filters">
+      <select class="filter-select" onchange="state.filterRole=this.value;render()">
+        <option value="">All Roles</option>
+        <option value="Prime"${state.filterRole==='Prime'?' selected':''}>Prime</option>
+        <option value="Digital"${state.filterRole==='Digital'?' selected':''}>Digital</option>
+      </select>
+      <select class="filter-select" onchange="state.filterBranch=this.value;render()">
+        <option value="">All Branches</option>
+        ${branches.map(b=>`<option value="${b}"${state.filterBranch===b?' selected':''}>${b}</option>`).join('')}
+      </select>
+      <select class="filter-select" onchange="state.filterRound=this.value;render()">
+        <option value="">All Rounds</option>
+        <option value="TR"${state.filterRound==='TR'?' selected':''}>Technical (TR)</option>
+        <option value="MR"${state.filterRound==='MR'?' selected':''}>Managerial (MR)</option>
+        <option value="HR"${state.filterRound==='HR'?' selected':''}>HR Round</option>
+      </select>
+      ${state.filterRole||state.filterBranch||state.filterRound||state.filterCat?
+        `<button class="filter-btn active" onclick="state.filterRole='';state.filterBranch='';state.filterRound='';state.filterCat='';state.filterSub='';render()">✕ Clear filters</button>`:''}
+    </div>
+
+    <div class="cats">
+      ${Object.entries(CATEGORIES).map(([k,v])=>{
+        const cnt = qs.filter(q=>q.cats.some(c=>c.cat===k)).length;
+        if(cnt===0) return '';
+        return `<button class="cat-pill${state.filterCat===k?' active':''}" onclick="state.filterCat=state.filterCat==='${k}'?'':'${k}';state.filterSub='';render()">
+          ${v.icon} ${v.label} <span class="cat-count">${cnt}</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    ${state.filterCat && CATEGORIES[state.filterCat]?`
+    <div class="cats" style="margin-bottom:16px">
+      ${Object.entries(CATEGORIES[state.filterCat].sub).map(([k,v])=>{
+        const cnt = qs.filter(q=>q.cats.some(c=>c.sub===k)).length;
+        if(cnt===0) return '';
+        return `<button class="cat-pill${state.filterSub===k?' active':''}" onclick="state.filterSub=state.filterSub==='${k}'?'':'${k}';render()" style="font-size:11px;padding:5px 10px">
+          ${v.label} <span class="cat-count">${cnt}</span>
+        </button>`;
+      }).join('')}
+    </div>`:''}
+
+    ${qs.length===0?`
+      <div class="empty">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">No questions found</div>
+        <div style="font-size:13px">Try different filters or search terms</div>
+      </div>
+    `:`
+      <div style="font-size:12px;color:var(--text3);margin-bottom:12px">${qs.length} question${qs.length!==1?'s':''} · Sorted by frequency</div>
+      <div class="q-list">
+        ${qs.slice(0,200).map((q,i)=>renderQuestionCard(q,i)).join('')}
+      </div>
+      ${qs.length>200?`<div style="text-align:center;padding:20px;color:var(--text3);font-size:13px">Showing top 200 results. Refine your search to see more.</div>`:''}
+    `}
+  </div>`;
+}
+
+function renderExperiences() {
+  return `<div class="fade-in">
+    <div class="page-title">👥 Interview Experiences</div>
+    <div class="page-sub">${RAW_EXPERIENCES.length} real experiences from your seniors — read their full interview flow</div>
+    
+    <div class="filters">
+      <select class="filter-select" onchange="state.filterRole=this.value;render()">
+        <option value="">All Roles</option>
+        <option value="Prime">Prime</option>
+        <option value="Digital">Digital</option>
+      </select>
+      <select class="filter-select" onchange="state.filterBranch=this.value;render()">
+        <option value="">All Branches</option>
+        ${[...new Set(RAW_EXPERIENCES.map(e=>e.branch))].sort().map(b=>`<option value="${b}">${b}</option>`).join('')}
+      </select>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${RAW_EXPERIENCES
+        .filter(e=>(!state.filterRole||e.role===state.filterRole)&&(!state.filterBranch||e.branch===state.filterBranch))
+        .map((exp,i)=>{
+        const isOpen = state.expandedExp.has(i);
+        return `<div class="exp-card">
+          <div class="exp-header" onclick="toggleExp(${i})">
+            <div>
+              <div class="exp-name">${escapeHtml(exp.name)}</div>
+              <div class="exp-meta">
+                <span class="tag tag-role${exp.role==='Digital'?' digital':''}">${exp.role}</span>
+                <span class="tag tag-topic">${exp.branch}</span>
+                <span class="tag" style="background:var(--card2);color:var(--text3)">${exp.date}</span>
+                <span class="tag" style="background:var(--card2);color:var(--text3)">${exp.tr.length+exp.mr.length+exp.hr.length} questions</span>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(${isOpen?180:0}deg);transition:transform .2s;flex-shrink:0;color:var(--text3)"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="exp-body${isOpen?' open':''}">
+            ${exp.tr.length?`<div class="exp-round">
+              <div class="exp-round-title">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block"></span>
+                Technical + Managerial Round (${exp.tr.length} questions)
+              </div>
+              ${exp.tr.map((q,j)=>`<div class="exp-q-item">${j+1}. ${escapeHtml(q)}</div>`).join('')}
+            </div>`:''}
+            ${exp.mr.length?`<div class="exp-round">
+              <div class="exp-round-title">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--warn);display:inline-block"></span>
+                Managerial Round (${exp.mr.length} questions)
+              </div>
+              ${exp.mr.map((q,j)=>`<div class="exp-q-item">${j+1}. ${escapeHtml(q)}</div>`).join('')}
+            </div>`:''}
+            ${exp.hr.length?`<div class="exp-round">
+              <div class="exp-round-title">
+                <span style="width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block"></span>
+                HR Round (${exp.hr.length} questions)
+              </div>
+              ${exp.hr.map((q,j)=>`<div class="exp-q-item">${j+1}. ${escapeHtml(q)}</div>`).join('')}
+            </div>`:''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function toggleExp(i) {
+  if(state.expandedExp.has(i)) state.expandedExp.delete(i);
+  else state.expandedExp.add(i);
+  render();
+}
+
+function renderStudy(page) {
+  const content = STUDY_CONTENT[page];
+  if(!content) return '<div class="empty"><div class="empty-icon">📚</div><div class="empty-title">Content coming soon!</div></div>';
+  
+  return `<div class="fade-in">
+    <div class="page-title">${content.icon} ${content.title}</div>
+    <div class="page-sub">Quick revision concepts + questions from real TCS interviews</div>
+    
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${content.topics.map((topic,i)=>{
+        const isOpen = state.expandedStudy.has(i);
+        return `<div class="study-topic">
+          <div class="study-topic-header" onclick="toggleStudy(${i})">
+            <div>
+              <div style="font-size:15px;font-weight:600">${topic.title}</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:2px">${topic.concepts.length} concepts · ${topic.questions.length} practice questions</div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform:rotate(${isOpen?180:0}deg);transition:transform .2s;flex-shrink:0;color:var(--text3)"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="study-body${isOpen?' open':''}">
+            <div style="margin-bottom:16px">
+              <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Key Concepts</div>
+              ${topic.concepts.map(c=>`<div style="display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2);line-height:1.5">
+                <span style="color:var(--primary2);flex-shrink:0">→</span>
+                ${escapeHtml(c)}
+              </div>`).join('')}
+            </div>
+            ${topic.questions.length?`
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Practice Questions from Interviews</div>
+              <div class="q-list">
+                ${topic.questions.map((q,qi)=>renderQuestionCard(q,qi)).join('')}
+              </div>
+            </div>`:''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    
+    <div style="margin-top:20px;padding:16px;background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:var(--radius2)">
+      <div style="font-size:13px;font-weight:600;color:var(--primary2);margin-bottom:6px">💡 Study Tip from Seniors</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">
+        Before your interview, try to find out what questions were asked to students in earlier slots of the same panel. 
+        Many interviewers ask the same questions in the same session — use that to your advantage!
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleStudy(i) {
+  if(state.expandedStudy.has(i)) state.expandedStudy.delete(i);
+  else state.expandedStudy.add(i);
+  render();
+}
+
+function renderBookmarks() {
+  const qs = ALL_QUESTIONS.filter(q=>state.bookmarks.has(q.id));
+  return `<div class="fade-in">
+    <div class="page-title">★ Bookmarked Questions</div>
+    <div class="page-sub">${qs.length} question${qs.length!==1?'s':''} saved for review</div>
+    ${qs.length===0?`
+      <div class="empty">
+        <div class="empty-icon">★</div>
+        <div class="empty-title">No bookmarks yet</div>
+        <div style="font-size:13px">Hover over any question card and click the bookmark icon to save it</div>
+      </div>
+    `:`<div class="q-list">${qs.map((q,i)=>renderQuestionCard(q,i)).join('')}</div>`}
+  </div>`;
+}
+
+function renderRevised() {
+  const qs = ALL_QUESTIONS.filter(q=>state.revised.has(q.id));
+  const total = ALL_QUESTIONS.length;
+  const pct = Math.round(qs.length/total*100);
+  return `<div class="fade-in">
+    <div class="page-title">✓ Revised Questions</div>
+    <div class="page-sub">Your preparation progress</div>
+    <div class="card" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:14px;font-weight:500">Overall Progress</span>
+        <span style="font-size:14px;font-weight:700;color:var(--accent)">${qs.length} / ${total}</span>
+      </div>
+      <div class="prog-bar" style="height:10px"><div class="prog-fill" style="width:${pct}%;background:var(--accent)"></div></div>
+      <div style="font-size:12px;color:var(--text3);margin-top:6px">${pct}% complete</div>
+    </div>
+    ${qs.length===0?`
+      <div class="empty">
+        <div class="empty-icon">✓</div>
+        <div class="empty-title">Nothing marked as revised yet</div>
+        <div style="font-size:13px">Click the checkmark on any question card to track your progress</div>
+      </div>
+    `:`<div class="q-list">${qs.map((q,i)=>renderQuestionCard(q,i)).join('')}</div>`}
+  </div>`;
+}
+
+// ============================================================
+// MAIN RENDER
+// ============================================================
+function render() {
+  const content = document.getElementById('mainContent');
+  if(!content) return;
+  
+  let html = '';
+  if(state.page==='dashboard') html = renderDashboard();
+  else if(state.page==='questions') html = renderQuestions();
+  else if(state.page==='experiences') html = renderExperiences();
+  else if(state.page.startsWith('study')) html = renderStudy(state.page);
+  else if(state.page==='bookmarks') html = renderBookmarks();
+  else if(state.page==='revised') html = renderRevised();
+  
+  content.innerHTML = html;
+  updateBadges();
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('theme-label').textContent = isLight ? 'Dark Mode' : 'Light Mode';
+  localStorage.setItem('pp_theme', isLight?'light':'dark');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = function() {
+  if(localStorage.getItem('pp_theme')==='light') {
+    document.body.classList.add('light');
+    document.getElementById('theme-label').textContent = 'Dark Mode';
+  }
+  render();
+  updateBadges();
+};
+</script>
+</body>
+</html>
